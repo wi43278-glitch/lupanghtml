@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>루팡! - 훔치고 싶은 가격, 로켓배송 루팡!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root{--main-red:#e61a23;--bg-gray:#f5f5f5;--border:#ddd;--text:#111;--blue:#1b85e8;}
+        *{box-sizing:border-box;}
+        body{margin:0;font-family:'Noto Sans KR',sans-serif;background:var(--bg-gray);color:var(--text);font-size:14px;}
+        a{text-decoration:none;color:inherit;}
+        ul{list-style:none;padding:0;margin:0;}
+        .container{width:1020px;margin:0 auto;}
+        
+        /* 상단 바 */
+        .top-bar{background:#f0f0f0;height:32px;display:flex;justify-content:flex-end;align-items:center;padding:0 20px;font-size:12px;color:#555;}
+        .top-bar a{margin-left:15px;}
+        
+        /* 헤더 */
+        header{background:#fff;border-bottom:1px solid var(--border);padding-bottom:10px;}
+        .main-header{padding:25px 0;display:flex;align-items:center;}
+        .logo{font-size:36px;font-weight:900;color:var(--main-red);margin-right:30px;letter-spacing:-2px;}
+        
+        /* 검색창 */
+        .search-box{flex:1;border:2px solid var(--main-red);height:44px;display:flex;align-items:center;margin-right:30px;border-radius:2px;overflow:hidden;}
+        .search-cat{background:#fff;border:none;height:100%;padding:0 10px;border-right:1px solid #eee;font-size:13px;color:#555;}
+        .search-input{flex:1;border:none;height:100%;padding:0 15px;outline:none;font-size:15px;}
+        .search-btn{background:none;border:none;width:50px;cursor:pointer;color:var(--main-red);font-size:20px;}
+        
+        /* 아이콘 */
+        .my-icons{display:flex;gap:20px;text-align:center;font-size:12px;}
+        .icon-box i{font-size:24px;display:block;margin-bottom:4px;color:#333;}
+        .icon-box:hover i{color:var(--main-red);}
+
+        /* 네비게이션 */
+        .nav-bar{display:flex;align-items:center;margin-top:10px;}
+        .cat-btn{background:var(--main-red);color:white;padding:10px 20px;font-weight:bold;font-size:15px;border-radius:2px;display:flex;align-items:center;gap:10px;}
+        .menu-list{display:flex;margin-left:20px;gap:30px;font-weight:bold;color:#333;}
+        .menu-list li i{margin-right:5px;color:var(--main-red);}
+
+        /* 메인 배너 */
+        .main-banner{
+            margin-top:20px;height:320px;border-radius:4px;
+            display:flex;flex-direction:column;justify-content:center;align-items:center;
+            color:white;text-align:center;
+            background: linear-gradient(135deg, #e61a23 0%, #ff5e6d 100%);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .main-banner .promo-title {font-size: 48px; font-weight: 900; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);}
+        .main-banner .promo-subtitle {font-size: 24px; font-weight: 700; opacity: 0.9;}
+
+        /* 상품 리스트 영역 */
+        .section-title{font-size:22px;font-weight:bold;margin:40px 0 15px;}
+        .product-list{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+        
+        /* 상품 카드 (클릭 가능하도록 설정) */
+        .product-item {
+            background: #fff;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: 0.2s;
+            display: block; /* a태그가 박스 전체를 차지하게 함 */
+            color: inherit; /* 링크 색상 제거 */
+        }
+        .product-item:hover{transform:translateY(-3px);box-shadow:0 5px 10px rgba(0,0,0,0.1);}
+        
+        .p-img{height:200px;background:#f9f9f9;display:flex;justify-content:center;align-items:center;overflow:hidden;}
+        .p-img img{max-width:100%;}
+        .p-info{padding:15px;}
+        .p-name{height:40px;overflow:hidden;margin-bottom:10px;font-size:14px;line-height:1.4;}
+        .p-price{font-size:18px;font-weight:bold;color:#ae0000;}
+        .badge{background:var(--main-red);color:white;font-size:11px;padding:2px 4px;border-radius:2px;margin-right:5px;}
+
+        /* 푸터 */
+        footer{background:#fff;border-top:1px solid var(--border);margin-top:50px;padding:30px 0;font-size:12px;color:#777;}
+        .footer-links{display:flex;gap:20px;margin-bottom:15px;}
+        .footer-links a{font-weight:bold;color:#333;}
+        .footer-info p{line-height:1.8;}
+    </style>
+</head>
+<body>
+    <header>
+        <div class="top-bar">
+            <div class="container">
+                <a href="/login.html">로그인</a>
+                <a href="/signup.html">회원가입</a>
+                <a href="#">고객센터</a>
+            </div>
+        </div>
+        
+        <div class="container">
+            <div class="main-header">
+                <a href="index.html" class="logo">LUPANG</a>
+                
+                <div class="search-box">
+                    <select class="search-cat"><option>전체</option></select>
+                    <input type="text" class="search-input" placeholder="찾고 싶은 상품을 검색해보세요!">
+                    <button class="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+                
+                <div class="my-icons">
+                    <div class="icon-box"><i class="fas fa-user"></i>마이루팡</div>
+                    <div class="icon-box"><i class="fas fa-shopping-cart"></i>장바구니</div>
+                </div>
+            </div>
+            
+            <div class="nav-bar">
+                <div class="cat-btn"><i class="fas fa-bars"></i> 카테고리</div>
+                
+                <ul class="menu-list">
+                    <li><i class="fas fa-rocket"></i>루팡배송</li>
+                    <li><i class="fas fa-leaf"></i>로켓프레시</li>
+                    <li><i class="fas fa-gift"></i>골드박스</li>
+                    <li>이벤트/쿠폰</li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="main-banner">
+            <span class="promo-title">지금 주문하면 배송비 무료!</span>
+            <span class="promo-subtitle">루팡 로켓프레스 1+1 이벤트</span>
+        </div>
+        
+        <div class="section-title">오늘의 발견</div>
+        
+        <div class="product-list">
+            
+            <a href="product.html" class="product-item">
+                <div class="p-img"><img src="https://via.placeholder.com/200/F0D9B0/4A3C2A?text=Sweet+Potato" alt="고구마" title="고구마"></div>
+                <div class="p-info">
+                    <div class="p-name"><span class="badge" style="background:#00c73c">로켓프레시</span>꿀이 뚝뚝 호박고구마 3kg (특대 사이즈)</div>
+                    <div class="p-price">18,900원</div>
+                </div>
+            </a>
+            
+            <div class="product-item">
+                <div class="p-img"><img src="https://via.placeholder.com/200/D93A3A/FFFFFF?text=Tomato" alt="토마토" title="토마토"></div>
+                <div class="p-info">
+                    <div class="p-name"><span class="badge" style="background:#00c73c">로켓프레시</span>당도 높은 대추방울토마토 1kg</div>
+                    <div class="p-price">9,500원</div>
+                </div>
+            </div>
+            
+            <div class="product-item">
+                <div class="p-img"><img src="https://via.placeholder.com/200/C1E1C1/305030?text=Shine+Muscat" alt="샤인머스켓" title="샤인머스켓"></div>
+                <div class="p-info">
+                    <div class="p-name"><span class="badge">루팡배송</span>프리미엄 샤인머스켓 1.5kg (선물세트)</div>
+                    <div class="p-price">35,000원</div>
+                </div>
+            </div>
+            
+            <div class="product-item">
+                <div class="p-img"><img src="https://via.placeholder.com/200/F0E68C/6B5B3E?text=Pineapple" alt="파인애플" title="파인애플"></div>
+                <div class="p-info">
+                    <div class="p-name"><span class="badge">루팡배송</span>필리핀 직수입 골드 파인애플 (통과일)</div>
+                    <div class="p-price">8,900원</div>
+                </div>
+            </div>
+
+            <div class="product-item">
+                <div class="p-img"><img src="https://via.placeholder.com/200/556B2F/FFFFFF?text=Avocado" alt="아보카도" title="아보카도"></div>
+                <div class="p-info">
+                    <div class="p-name"><span class="badge">루팡배송</span>멕시코산 후숙 아보카도 5입 세트</div>
+                    <div class="p-price">12,500원</div>
+                </div>
+            </div>
+            
+            <div class="product-item">
+                <div class="p-img"><img src="https://via.placeholder.com/200/FFFAF0/333333?text=Egg" alt="계란" title="계란"></div>
+                <div class="p-info">
+                    <div class="p-name"><span class="badge" style="background:#00c73c">로켓프레시</span>신선 1등급 대란 30구 (무항생제)</div>
+                    <div class="p-price">6,800원</div>
+                </div>
+            </div>
+            
+            <div class="product-item">
+                <div class="p-img"><img src="https://via.placeholder.com/200/8B0000/FFFFFF?text=Hanwoo" alt="한우" title="한우"></div>
+                <div class="p-info">
+                    <div class="p-name"><span class="badge">루팡배송</span>1++ 한우 등심 구이용 300g</div>
+                    <div class="p-price">58,000원</div>
+                </div>
+            </div>
+            
+            <div class="product-item">
+                <div class="p-img"><img src="https://via.placeholder.com/200/4682B4/FFFFFF?text=Blueberry" alt="블루베리" title="블루베리"></div>
+                <div class="p-info">
+                    <div class="p-name"><span class="badge" style="background:#00c73c">로켓프레시</span>칠레산 냉동 블루베리 1kg</div>
+                    <div class="p-price">14,900원</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="#">회사소개</a>
+                <a href="#">이용약관</a>
+                <a href="#" style="color: #ae0000;">개인정보처리방침</a>
+                <a href="#">사업자정보확인</a>
+                <a href="#">제휴/광고 문의</a>
+            </div>
+            <div class="footer-info">
+                <p>상호명: (주)루팡 | 대표이사: 괴도 | 주소: 서울시 루팡구 훔쳐빌딩 123호</p>
+                <p>사업자 등록번호: 123-45-67890 | 통신판매업신고: 2025-서울루팡-0001</p>
+                <p>고객센터(대표): 1600-0000 | 이메일: master@lupang.co.kr</p>
+                <p style="margin-top: 10px;">© 2025 Lupang Corp. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

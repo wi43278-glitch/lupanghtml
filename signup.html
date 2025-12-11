@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>회원가입 - 루팡</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { background: #f5f5f5; font-family: 'Noto Sans KR', sans-serif; margin: 0; padding: 40px 0; }
+        .wrapper { width: 460px; margin: 0 auto; }
+        .logo { font-size: 36px; font-weight: 900; color: #e61a23; text-decoration: none; display: block; text-align: center; margin-bottom: 30px; letter-spacing: -2px; }
+        
+        .signup-box { background: white; padding: 40px; border: 1px solid #ddd; }
+        h2 { margin: 0 0 20px; font-size: 18px; }
+        
+        .row { margin-bottom: 15px; }
+        .label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 5px; }
+        /* input에 ID를 추가했으므로 class는 유지하되 ID를 기준으로 값을 가져오도록 수정했습니다. */
+        .input { width: 100%; height: 44px; padding: 0 12px; border: 1px solid #ccc; font-size: 14px; box-sizing: border-box; }
+        .input:focus { border-color: #e61a23; outline: none; }
+        
+        .submit-btn { width: 100%; height: 50px; background: #e61a23; color: white; border: none; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 20px; }
+        .submit-btn:hover { background: #c9151c; }
+        .error-message { color: #e61a23; margin-top: 10px; text-align: center; font-size: 14px; }
+    </style>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.querySelector('form');
+            const errorMessage = document.createElement('div');
+            errorMessage.className = 'error-message';
+            form.parentNode.insertBefore(errorMessage, form.nextSibling);
+
+            form.addEventListener('submit', async (event) => {
+                event.preventDefault(); // 기본 폼 제출 방지
+
+                errorMessage.textContent = ''; // 기존 메시지 초기화
+                
+                // 1. 폼 데이터 수집
+                const email = document.getElementById('email').value;
+                const password = document.getElementById('password').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+                const name = document.getElementById('name').value;
+                const phone = document.getElementById('phone').value;
+
+                // 2. 간단한 유효성 검사 (비밀번호 일치 확인 등)
+                if (password !== confirmPassword) {
+                    errorMessage.textContent = '비밀번호와 비밀번호 확인이 일치하지 않습니다.';
+                    return;
+                }
+                
+                // 3. Lambda 엔드포인트 설정
+                const LAMBDA_ENDPOINT = 'https://arihkdskh8.execute-api.ap-northeast-2.amazonaws.com/default/LupangSignupFunction';
+                
+                // 4. 전송할 JSON 데이터 구성
+                const signupData = {
+                    email: email,
+                    password: password,
+                    name: name,
+                    phone: phone
+                };
+
+                try {
+                    // 5. 서버(Lambda)로 데이터 전송 (fetch API 사용)
+                    const response = await fetch(LAMBDA_ENDPOINT, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(signupData),
+                    });
+
+                    // 6. 응답 처리
+                    const result = await response.json();
+
+                    if (response.ok) {
+                        // HTTP 상태 코드가 200번대인 경우 (성공)
+                        alert('회원가입에 성공했습니다! 로그인 페이지로 이동합니다.');
+                        // window.location.href = '/login'; // 로그인 페이지로 리다이렉트
+                    } else {
+                        // HTTP 상태 코드가 400, 500 등인 경우 (실패)
+                        console.error('Signup Failed:', result);
+                        // 500 에러는 서버 내부 문제이므로, 사용자에게는 일반적인 오류 메시지 출력
+                        if (response.status === 500) {
+                            errorMessage.textContent = '현재 서버에 문제가 발생하여 가입할 수 없습니다. 잠시 후 다시 시도해 주세요.';
+                        } else if (result && result.message) {
+                            // Lambda에서 보낸 커스텀 에러 메시지 (예: 이미 존재하는 아이디)
+                            errorMessage.textContent = '가입 실패: ' + result.message;
+                        } else {
+                            errorMessage.textContent = '회원가입 처리 중 알 수 없는 오류가 발생했습니다. (Status: ' + response.status + ')';
+                        }
+                    }
+                } catch (error) {
+                    // 네트워크 연결 실패 등 예외 처리
+                    console.error('Network Error:', error);
+                    errorMessage.textContent = '네트워크 연결에 실패했습니다. 인터넷 연결을 확인해주세요.';
+                }
+            });
+        });
+    </script>
+</head>
+<body>
+    <div class="wrapper">
+        <a href="/" class="logo">LUPANG</a>
+        <div class="signup-box">
+            <h2>회원정보를 입력해주세요</h2>
+            <form>
+                <div class="row">
+                    <label for="email" class="label">아이디 (이메일)</label>
+                    <input type="email" id="email" class="input" placeholder="example@lupang.com" required>
+                </div>
+                <div class="row">
+                    <label for="password" class="label">비밀번호</label>
+                    <input type="password" id="password" class="input" placeholder="영문, 숫자, 특수문자 포함 8자 이상" required>
+                </div>
+                <div class="row">
+                    <label for="confirmPassword" class="label">비밀번호 확인</label>
+                    <input type="password" id="confirmPassword" class="input" required>
+                </div>
+                <div class="row">
+                    <label for="name" class="label">이름</label>
+                    <input type="text" id="name" class="input" placeholder="이름을 입력하세요" required>
+                </div>
+                <div class="row">
+                    <label for="phone" class="label">휴대폰 번호</label>
+                    <input type="tel" id="phone" class="input" placeholder="숫자만 입력해주세요" required>
+                </div>
+                <button type="submit" class="submit-btn">동의하고 가입하기</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
