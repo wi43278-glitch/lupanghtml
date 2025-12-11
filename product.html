@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>꿀이 뚝뚝 호박고구마 - 루팡!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root{--main-red:#e61a23;--bg-gray:#f5f5f5;--border:#ddd;--text:#111;--blue:#346aff;--green:#00891a;}
+        *{box-sizing:border-box;}
+        body{margin:0;font-family:'Noto Sans KR',sans-serif;background:#fff;color:var(--text);font-size:14px;}
+        a{text-decoration:none;color:inherit;}
+        ul{list-style:none;padding:0;margin:0;}
+        .container{width:1020px;margin:0 auto;}
+
+        /* 헤더 스타일 */
+        .top-bar{background:#f0f0f0;height:32px;display:flex;justify-content:flex-end;align-items:center;padding:0 20px;font-size:12px;color:#555;}
+        .top-bar a{margin-left:15px;}
+        header{background:#fff;border-bottom:1px solid var(--border);}
+        .main-header{padding:25px 0;display:flex;align-items:center;}
+        .logo{font-size:36px;font-weight:900;color:var(--main-red);margin-right:30px;letter-spacing:-2px;}
+        .search-box{flex:1;border:2px solid var(--main-red);height:44px;display:flex;align-items:center;margin-right:30px;border-radius:2px;overflow:hidden;}
+        .search-cat{border:none;height:100%;padding:0 10px;border-right:1px solid #eee;font-size:13px;color:#555;background:#fff;}
+        .search-input{flex:1;border:none;height:100%;padding:0 15px;outline:none;font-size:15px;}
+        .search-btn{background:none;border:none;width:50px;cursor:pointer;color:var(--main-red);font-size:20px;}
+        .my-icons{display:flex;gap:20px;text-align:center;font-size:12px;}
+        .icon-box i{font-size:24px;display:block;margin-bottom:4px;color:#333;}
+        
+        .nav-bar{display:flex;align-items:center;padding-bottom:10px;}
+        .cat-btn{background:var(--main-red);color:white;padding:10px 20px;font-weight:bold;font-size:15px;border-radius:2px;display:flex;align-items:center;gap:10px;}
+        .menu-list{display:flex;margin-left:20px;gap:30px;font-weight:bold;color:#333;}
+
+        /* 상세 페이지 전용 스타일 */
+        .product-detail-container{padding-top:20px;}
+        .breadcrumb{font-size:12px;color:#777;margin-bottom:20px;}
+        
+        .product-view{display:flex;gap:40px;margin-bottom:50px;}
+        
+        /* 왼쪽 이미지 */
+        .p-img-area{width:450px;}
+        .main-img{width:100%;border:1px solid #eee;}
+
+        /* 오른쪽 정보 */
+        .p-info-area{flex:1;}
+        .p-title{font-size:20px;margin:0 0 10px;line-height:1.3;font-weight:normal;}
+        .p-meta{font-size:13px;color:#888;display:flex;justify-content:space-between;align-items:center;}
+        .rating i{color:#ffcc00;font-size:14px;}
+        .review-count{color:var(--blue);margin-left:5px;font-weight:bold;}
+        
+        .divider{border:0;border-top:1px solid #eee;margin:15px 0;}
+
+        .price-info{margin-bottom:20px;}
+        .discount-rate{font-size:14px;color:#555;}
+        .original-price{text-decoration:line-through;color:#999;margin-left:5px;}
+        .final-price{font-size:24px;color:#ae0000;margin-top:5px;}
+        .final-price strong{font-size:30px;font-weight:900;}
+        .unit-price{font-size:14px;color:#888;font-weight:normal;}
+        
+        .membership-price{margin-top:8px;font-size:14px;display:flex;align-items:center;gap:5px;}
+        /* 로켓프레시 뱃지 스타일 (초록색) */
+        .badge-rocket{background:#fff;border:1px solid var(--green);color:var(--green);font-size:11px;padding:1px 4px;border-radius:2px;}
+        .wow-price{color:var(--green);font-weight:bold;}
+
+        .delivery-info{font-size:13px;color:#555;}
+        .delivery-row{margin-bottom:8px;display:flex;}
+        .d-label{width:70px;color:#777;}
+        .arrival-date{color:var(--green);font-weight:bold;}
+        .seller-link{color:var(--blue);text-decoration:underline;margin-left:5px;}
+
+        /* 옵션 및 구매 버튼 */
+        .option-select-box{margin-top:20px;padding:10px;border:1px solid #ccc;background:#fafafa;}
+        .form-select{width:100%;padding:8px;border:1px solid #ddd;}
+        
+        .quantity-control{display:flex;align-items:center;justify-content:space-between;margin-top:15px;padding:15px 0;border-top:1px solid #eee;border-bottom:1px solid #eee;}
+        .quantity-control input{width:50px;padding:5px;text-align:center;border:1px solid #ddd;}
+        .total-price-view{font-size:16px;font-weight:bold;}
+        #total-price{color:#ae0000;font-size:20px;margin-left:10px;}
+
+        .btn-group{display:flex;gap:10px;margin-top:20px;}
+        .btn-cart{flex:1;background:#fff;border:1px solid var(--blue);color:var(--blue);font-weight:bold;padding:15px 0;font-size:16px;cursor:pointer;border-radius:2px;}
+        
+        /* [수정] id 추가 및 onclick 제거 (스크립트에서 처리) */
+        .btn-buy{flex:1;background:var(--blue);border:1px solid var(--blue);color:white;font-weight:bold;padding:15px 0;font-size:16px;cursor:pointer;border-radius:2px;}
+        .btn-buy:hover{background:#2450c7;}
+        .btn-buy:disabled{background:#ccc; border-color:#ccc; cursor:not-allowed;}
+
+        footer{background:#fbfbfb;border-top:1px solid var(--border);margin-top:50px;padding:30px 0;font-size:12px;color:#777;}
+        .footer-links{display:flex;gap:20px;margin-bottom:15px;}
+    </style>
+</head>
+<body>
+    <header>
+        <div class="top-bar">
+            <div class="container">
+                <a href="#">로그인</a>
+                <a href="#">회원가입</a>
+                <a href="#">고객센터</a>
+            </div>
+        </div>
+        <div class="container">
+            <div class="main-header">
+                <a href="index.html" class="logo">LUPANG</a>
+                <div class="search-box">
+                    <select class="search-cat"><option>전체</option></select>
+                    <input type="text" class="search-input" placeholder="찾고 싶은 상품을 검색해보세요!">
+                    <button class="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+                <div class="my-icons">
+                    <div class="icon-box"><i class="fas fa-user"></i>마이루팡</div>
+                    <div class="icon-box"><i class="fas fa-shopping-cart"></i>장바구니</div>
+                </div>
+            </div>
+            <div class="nav-bar">
+                <div class="cat-btn"><i class="fas fa-bars"></i> 카테고리</div>
+                <ul class="menu-list">
+                    <li><i class="fas fa-rocket"></i>루팡배송</li>
+                    <li><i class="fas fa-leaf"></i>로켓프레시</li>
+                    <li><i class="fas fa-gift"></i>골드박스</li>
+                    <li>이벤트/쿠폰</li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <div class="container product-detail-container">
+        <div class="breadcrumb">
+            홈 &gt; 식품 &gt; 신선식품 &gt; 채소 &gt; 고구마/감자
+        </div>
+
+        <div class="product-view">
+            <div class="p-img-area">
+                <img src="https://via.placeholder.com/500x500/F0D9B0/4A3C2A?text=Sweet+Potato" alt="호박고구마" class="main-img">
+            </div>
+
+            <div class="p-info-area">
+                <h2 class="p-title">꿀이 뚝뚝 호박고구마 3kg (특대 사이즈)</h2>
+                <div class="p-meta">
+                    <span class="origin">원산지: 국내산 (해남)</span>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span class="review-count">1,240개 상품평</span>
+                    </div>
+                </div>
+
+                <hr class="divider">
+
+                <div class="price-info">
+                    <div class="discount-rate">10% <span class="original-price">21,000원</span></div>
+                    <div class="final-price">
+                        <strong>18,900원</strong> 
+                        <span class="unit-price">(100g당 630원)</span>
+                    </div>
+                    <div class="membership-price">
+                        <span class="badge-rocket">로켓프레시</span>
+                        <span class="wow-price">18,500원</span>
+                    </div>
+                </div>
+
+                <div class="delivery-info">
+                    <div class="delivery-row">
+                        <span class="d-label">배송</span>
+                        <span class="d-val"><strong>무료배송</strong> (15,000원 이상 구매 시)</span>
+                    </div>
+                    <div class="delivery-row">
+                        <span class="d-label">도착예정</span>
+                        <span class="d-val arrival-date">내일(금) 새벽 7시 전 도착 보장</span>
+                    </div>
+                    <div class="delivery-row">
+                        <span class="d-label">판매자</span>
+                        <span class="d-val">루팡프레시 <a href="#" class="seller-link">판매자 상품 보러가기</a></span>
+                    </div>
+                </div>
+
+                <hr class="divider">
+
+                <div class="option-select-box">
+                    <select class="form-select">
+                        <option>호박고구마 3kg (특대) x 1박스</option>
+                    </select>
+                </div>
+
+                <div class="quantity-control">
+                    <input type="number" value="1" id="quantity" min="1">
+                    <div class="total-price-view">
+                        총 상품금액 <strong id="total-price">18,900원</strong>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn-cart">장바구니 담기</button>
+                    <button class="btn-buy" id="buyButton">바로구매 &gt;</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="#">회사소개</a>
+                <a href="#">이용약관</a>
+                <a href="#" style="color: #ae0000;">개인정보처리방침</a>
+                <a href="#">사업자정보확인</a>
+            </div>
+            <div class="footer-info">
+                <p>상호명: (주)루팡 | 대표이사: 괴도 | 주소: 서울시 루팡구 훔쳐빌딩 123호</p>
+                <p>사업자 등록번호: 123-45-67890</p>
+                <p>© 2025 Lupang Corp. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const quantityInput = document.getElementById('quantity');
+            const totalPriceElement = document.getElementById('total-price');
+            const buyButton = document.getElementById('buyButton'); // 버튼 ID 가져오기
+
+            // 1. 호박고구마 상품 정보 및 API 주소
+            const unitPrice = 18900; 
+            const productName = "꿀이 뚝뚝 호박고구마 3kg (특대 사이즈)";
+            // https://m.kpedia.jp/w/42379 확인해주신 default가 포함된 URL입니다.
+            const API_URL = "https://ryhrb4jw49.execute-api.ap-northeast-2.amazonaws.com/default/LupangCreateOrderFunction";
+
+            // 가격 포맷팅 함수
+            function formatPrice(price) {
+                return price.toLocaleString('ko-KR') + '원';
+            }
+
+            // 수량 변경 시 가격 계산
+            quantityInput.addEventListener('input', function() {
+                let qty = parseInt(this.value);
+                if (isNaN(qty) || qty < 1) {
+                    qty = 1;
+                    this.value = 1;
+                }
+                const total = unitPrice * qty;
+                totalPriceElement.textContent = formatPrice(total);
+            });
+
+            // 2. 바로구매 버튼 클릭 이벤트 (API 연동)
+            buyButton.addEventListener('click', async () => {
+                const quantity = parseInt(quantityInput.value);
+                
+                // 로그인 확인 (간단하게 prompt로 아이디 받기)
+                let userId = prompt("주문하시는 분의 아이디(이메일)를 입력해주세요:", "we0291@naver.com");
+                
+                if (!userId) {
+                    return alert("아이디를 입력해야 주문할 수 있습니다.");
+                }
+
+                // 주문 데이터 생성
+                const orderData = {
+                    userId: userId,
+                    productName: productName,
+                    quantity: quantity,
+                    price: unitPrice
+                };
+
+                // 버튼 중복 클릭 방지
+                buyButton.disabled = true;
+                buyButton.textContent = "주문 처리 중...";
+
+                try {
+                    // 서버(API Gateway -> Lambda)로 전송
+                    const response = await fetch(API_URL, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(orderData)
+                    });
+
+                    // 응답 처리
+                    if (response.ok) {
+                        const result = await response.json();
+                        alert(`주문이 완료되었습니다!\n주문번호: ${result.orderId}\n결제금액: ${formatPrice(result.totalPrice)}`);
+                        // 주문 성공 시 메인으로 이동 (필요하면 주석 해제)
+                        // window.location.href = 'index.html';
+                    } else {
+                        // 에러 처리
+                        const errorData = await response.json();
+                        console.error('주문 실패:', errorData);
+                        alert("주문 실패: " + (errorData.message || "알 수 없는 오류가 발생했습니다."));
+                    }
+                } catch (error) {
+                    console.error("네트워크 오류:", error);
+                    alert("서버와 통신할 수 없습니다. (CORS 또는 네트워크 문제)");
+                } finally {
+                    // 버튼 다시 활성화
+                    buyButton.disabled = false;
+                    buyButton.textContent = "바로구매 >";
+                }
+            });
+        });
+    </script>
+</body>
+</html>
